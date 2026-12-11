@@ -159,6 +159,14 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .inv-rows b{font-family:var(--mono);font-weight:600}
 .inv-paths{display:grid;gap:8px;margin:10px 0 4px;font-size:13px;color:var(--ink-2)}
 .inv-paths b{color:var(--ink);font-family:var(--body);font-weight:700}
+.real{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:0 0 12px}
+.real-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:10px}.real-h b{font-size:15px}.real-h span{font-size:12px;color:var(--muted)}
+.real-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.real-g div{background:var(--accent-soft);border-radius:10px;padding:10px}.real-g b{display:block;font-size:20px;color:var(--accent-text)}.real-g span{font-size:11.5px;color:var(--ink-2);line-height:1.25;display:block}
+.real p{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+@media(max-width:600px){.real-g{grid-template-columns:repeat(2,1fr)}}
+.btn-share{background:transparent;border:1.5px solid var(--accent);color:var(--accent-text);margin:0 0 18px;width:100%}
+.partner{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r);padding:16px;margin:0 0 18px}
+.partner h3{font-size:18px;margin:0 0 6px}.partner p{font-size:13px;color:var(--ink-2);margin:0 0 12px}.partner .btn{display:inline-flex;text-decoration:none;width:auto;padding-left:22px;padding-right:22px}
 .ways{display:grid;gap:8px;margin:4px 0 18px}
 .ways h3{font-size:18px;margin:0 0 4px}
 .ways details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:11px 14px}
@@ -197,27 +205,45 @@ if(window.LZ_PRIVATE) document.documentElement.classList.add('pv');
   <section class="client">
     <div class="phone"><div class="flow" id="flow"><p class="hint">Carregando o simulador…</p></div></div>
     <div class="hero aside">
-      <h2 id="heroT">Compre seu imóvel ou carro à vista, sem financiamento bancário.</h2>
+      <h2 id="heroT">Compre à vista, sem financiamento bancário: imóvel, carro, moto, caminhão e até viagem.</h2>
       <p id="heroP">Responda três perguntas e veja na hora quanto precisa de entrada, quanto pagaria por mês e em quanto tempo. Sem cadastro para simular.</p>
       <div class="trust">
         <div><i>1</i><div><b>Crédito já liberado</b><span>Você negocia com o vendedor como comprador à vista e escolhe o bem que quiser.</span></div></div>
         <div><i>2</i><div><b>Custo menor que o do banco</b><span>Mostramos o custo efetivo ao ano lado a lado com um financiamento tradicional.</span></div></div>
-        <div><i>3</i><div><b>Tudo em contrato</b><span>Nenhum pagamento antes do contrato. A transferência é feita pela Embracon, a administradora, depois da análise de crédito.</span></div></div>
+        <div><i>3</i><div><b>Tudo em contrato</b><span>Nenhum pagamento antes do contrato. A transferência é feita pela administradora do grupo, depois da análise de crédito.</span></div></div>
       </div>
+      <div class="real">
+        <div class="real-h"><b>Dados reais das assembleias</b><span>Embracon, novembro de 2026</span></div>
+        <div class="real-g">
+          <div><b class="num">301</b><span>grupos ativos</span></div>
+          <div><b class="num">3.433</b><span>contemplados no mês</span></div>
+          <div><b class="num">63%</b><span>lance livre mediano que contemplou, imóvel</span></div>
+          <div><b class="num">52%</b><span>idem, automóvel</span></div>
+        </div>
+        <p>Taxa de administração dos grupos: 15% a 22% no imóvel (prazos de 200 a 240 meses) e 11,5% a 18% no automóvel (80 a 100 meses). Usamos esses números para indicar o grupo e o lance com mais chance para você, sem prometer data de contemplação.</p>
+      </div>
+      <button class="btn btn-share" id="shareHero" type="button">Mandar o simulador para um amigo</button>
       <div class="ways">
-        <h3>5 jeitos de usar o consórcio</h3>
+        <h3>7 jeitos de usar o consórcio</h3>
         <details><summary>Comprar já<span>Carta contemplada: o crédito sai na hora</span></summary><p>Você paga uma entrada, assume as parcelas e compra o bem à vista, sem esperar sorteio nem banco.</p></details>
         <details><summary>Planejar com parcela menor<span>Cota nova: sem juros, só taxa de administração</span></summary><p>Você entra num grupo e recebe o crédito por sorteio ou lance. Ideal para quem pode esperar e quer pagar menos por mês.</p></details>
         <details><summary>Comprar sem tirar seu dinheiro da aplicação<span>Para quem já tem patrimônio</span></summary><p>Em vez de pagar à vista, você usa parte do dinheiro como lance e deixa o resto rendendo no CDI. Se o imóvel for para alugar, o aluguel ajuda a pagar a parcela. O lance aumenta a chance de contemplação, mas não a garante.</p></details>
         <details><summary>Construir patrimônio com alavanca<span>Você aporta uma fração e controla o crédito inteiro</span></summary><p>Consórcio bem estruturado não é poupança, é alavanca. Depois de contemplado, você tem 3 caminhos: <b>vender a carta</b> para quem precisa de crédito, <b>comprar um imóvel para alugar</b> e deixar o aluguel pagar as parcelas, ou <b>deixar o crédito aplicado</b> rendendo sobre o valor inteiro. A estratégia começa antes: na escolha do grupo e do plano.</p></details>
         <details><summary>Trocar um financiamento caro<span>Quite o banco com uma carta e pague menos juros</span></summary><p>Se você já tem um financiamento, uma carta contemplada pode quitar o saldo no banco. Você passa a pagar parcelas do consórcio, sem os juros do financiamento. O simulador compara o quanto falta pagar hoje com o custo da carta.</p></details>
+        <details><summary>Viagem, reforma, festa ou cirurgia<span>Consórcio de serviços, a partir de cartas pequenas</span></summary><p>O consórcio de serviços paga viagens, reformas, festas, cursos e procedimentos. Nos grupos de serviços da Embracon, o lance livre que contemplou ficou em torno de 28% do crédito na mediana, bem abaixo do imóvel. Fale com a gente para ver os grupos abertos.</p></details>
+        <details><summary>Investir comprando parte de um grupo<span>Para investidores e fundos</span></summary><p>Quem compra muitas cotas do mesmo grupo (20% a 30% dele) é contemplado mais rápido e pode revender as cartas com ágio no mercado secundário, onde a entrada das cartas contempladas fica em torno de 35% do crédito no imóvel. Montamos o comparativo contra CDI, renda variável e dólar, já considerando os impostos.</p></details>
+      </div>
+      <div class="partner">
+        <h3>Venda consórcio com a gente</h3>
+        <p>Corretor de seguros, escritório de contabilidade, concessionária, assessor de investimentos: sua carteira já confia em você. Entregamos o simulador com inteligência artificial, os grupos atualizados todo mês e o suporte na venda. Você só apresenta.</p>
+        <a class="btn btn-main" id="partnerBtn" target="_blank" rel="noopener">Quero ser parceiro</a>
       </div>
     </div>
   </section>
 </main>
 <footer class="foot">
   <p><b data-empresa>MGG Negócios</b><span id="cnpj"></span></p>
-  <p>Grupos de consórcio administrados pela <b>Embracon Administradora de Consórcio S.A.</b>, CNPJ 58.113.812/0001-23, autorizada pelo Banco Central do Brasil. A MGG Negócios atua em parceria direta com a Embracon.</p>
+  <p>Cartas de crédito de administradoras autorizadas pelo Banco Central do Brasil, como a <b>Embracon Administradora de Consórcio S.A.</b>, CNPJ 58.113.812/0001-23, parceira direta da MGG Negócios. Cada proposta informa a administradora, o grupo e a cota.</p>
   <p>As condições são estruturadas com cartas de crédito de consórcio: cotas já contempladas, adquiridas no mercado secundário, e cotas novas, contempladas por sorteio ou lance, sem garantia de data. Todos os detalhes, inclusive o contrato, são apresentados por um especialista antes de qualquer compromisso. Valores de referência, sujeitos a análise de crédito e à disponibilidade.</p>
   <p>Seus dados são usados apenas para apresentar condições de compra e entrar em contato, conforme a LGPD.</p>
 </footer>
@@ -231,6 +257,12 @@ const alavR = n => isFinite(n) ? 'R$ '+n.toLocaleString('pt-BR',{minimumFraction
 const xfmt = n => isFinite(n) ? n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'×' : '—';
 const parseMoney = s => { const n = parseFloat(String(s||'').replace(/\./g,'').replace(/[^\d,]/g,'').replace(',','.')); return isNaN(n)?0:n; };
 const fmtMoneyInput = n => n ? Math.round(n).toLocaleString('pt-BR') : '';
+function share(txt){
+  const url=location.origin+location.pathname;
+  const t=txt||'Achei um jeito de comprar imóvel ou carro à vista sem financiamento. Simula em 1 minuto, sem cadastro:';
+  if(navigator.share){navigator.share({title:'Lance Zero',text:t,url}).catch(()=>{});return;}
+  window.open('https://wa.me/?text='+encodeURIComponent(t+' '+url),'_blank');
+}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600);}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
@@ -422,10 +454,12 @@ function renderFlow(){
       ${S.obj==='trocar' ? swapBlock(b) : invBlock()}
       ${S.obj==='trocar' ? '' : levBlock()}
       <button class="btn btn-main" id="next">Quero receber a proposta</button>
+      <button class="btn btn-share" style="width:100%;margin-top:8px" id="shareRes" type="button">Mandar esta simulação para um amigo</button>
       <button class="btn btn-ghost" style="width:100%;margin-top:8px" id="back">Refazer simulação</button>
       <p class="fine">Valores de referência, sujeitos a análise de crédito e à disponibilidade da condição. Um especialista apresenta todos os detalhes e o contrato antes de qualquer compromisso. Financiamento bancário de referência: ${pct(fin.annual)} ao ano em ${fin.n} meses.</p>`;
     $('next').onclick=()=>{S.step=4;renderFlow();};
     $('back').onclick=()=>{S.step=0;renderFlow();};
+    $('shareRes').onclick=()=>share(`Simulei ${S.cat==='imovel'?'um imóvel':'um veículo'} de ${brlK(S.valor)} com carta de crédito${b?`: parcela inicial de ${brl(b.p0)} e crédito liberado`:''}. Faz a sua em 1 minuto, sem cadastro:`);
   } else if(S.step===4){
     f.innerHTML = stepsBar(3)+`
       <div class="q-eyebrow">Último passo</div>
@@ -557,6 +591,7 @@ if(CFG.pixelId) loadPixel(CFG.pixelId);
 if(CFG.cnpj){ const el=$('cnpj'); if(el) el.textContent=' · CNPJ '+CFG.cnpj; }
 if(PV){ document.title='Lance Zero Private · Patrimônio com alavanca'; const t=document.getElementById('heroT'); if(t) t.textContent='Imóveis de alto padrão e carros de luxo, sem imobilizar seu patrimônio.'; const pp=document.getElementById('heroP'); if(pp) pp.textContent='Compre com uma carta de crédito e deixe seu dinheiro rendendo. Compare na hora: à vista, alavancado ou trocando um financiamento caro.'; document.querySelectorAll('.pv-tag').forEach(e=>e.textContent=' · Private'); }
 if(CFG.empresa){ document.querySelectorAll('[data-empresa]').forEach(el=>el.textContent=CFG.empresa); }
+{ const sh=$('shareHero'); if(sh) sh.onclick=()=>share(); const pb=$('partnerBtn'); const n=(CFG.whatsapp||'').replace(/\D/g,''); if(pb) pb.href = n ? 'https://wa.me/'+n+'?text='+encodeURIComponent('Olá! Quero ser parceiro e vender consórcio com o simulador Lance Zero.') : '#'; }
 let BASE = [];
 fetch('/cartas.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{ BASE=d; renderFlow(); }).catch(()=>{ $('flow').innerHTML='<p class="err">Não foi possível carregar as condições agora. Tente novamente em instantes.</p>'; });
 
