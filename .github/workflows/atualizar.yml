@@ -1,0 +1,27 @@
+name: Atualizar base do Lance Zero
+on:
+  schedule:
+    - cron: '17 9 * * *'   # todo dia, 6h17 em Brasilia
+  push:
+    paths: ['entrada/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install openpyxl
+      - run: python scripts/atualizar.py
+        env:
+          EMBRACON_API_URL: ${{ secrets.EMBRACON_API_URL }}
+          EMBRACON_API_TOKEN: ${{ secrets.EMBRACON_API_TOKEN }}
+      - name: Publicar se mudou
+        run: |
+          git config user.name "lance-zero-bot"
+          git config user.email "bot@targaws.com"
+          git add data
+          git diff --cached --quiet || (git commit -m "Base atualizada automaticamente" && git push)
