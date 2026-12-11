@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lance Zero · Simulador do parceiro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B1B33;--bg2:#0F2342;--card:#132B4F;--line:#24406A;--ink:#F3F5F8;--ink2:#C6D0DE;--muted:#8FA0B8;--acc:#D88A3B;--acc2:#F1B26B;--ok:#3FB37F;--warn:#E3B341;--bad:#E26D5A;--r:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,sans-serif;font-size:14px}
+.num{font-family:'JetBrains Mono',monospace}
+header{display:flex;align-items:center;gap:12px;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--bg2);position:sticky;top:0;z-index:5}
+header b{font-weight:800;letter-spacing:.5px}header small{display:block;color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase}
+header .src{margin-left:auto;font-size:11.5px;color:var(--muted);text-align:right}
+main{max-width:1240px;margin:0 auto;padding:20px 22px 60px;display:grid;grid-template-columns:340px 1fr;gap:20px}
+@media(max-width:920px){main{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.panel h2{font-size:15px;margin:0 0 12px}
+label{display:block;font-size:12px;color:var(--ink2);margin:10px 0 4px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit}
+.seg{display:flex;gap:6px}.seg button{flex:1;background:var(--bg);border:1px solid var(--line);color:var(--ink2);border-radius:10px;padding:9px 6px;font:inherit;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1b1206}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{background:var(--acc);color:#1b1206;border:0;border-radius:10px;padding:11px 14px;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink2)}
+.ai{margin-bottom:14px;border-color:var(--acc)}
+.ai textarea{min-height:62px;resize:vertical}
+.ai .ans{font-size:12.5px;color:var(--ink2);margin-top:8px;line-height:1.45}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{background:transparent;border:1px solid var(--line);color:var(--ink2);border-radius:999px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.kpis div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpis b{display:block;font-size:18px;color:var(--acc2)}.kpis span{font-size:11.5px;color:var(--muted)}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:10px}
+.opt.top{border-color:var(--acc)}
+.opt h3{margin:0;font-size:15px}.opt .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px;grid-column:1/-1}
+.grid div span{display:block;font-size:11px;color:var(--muted)}.grid div b{font-size:14px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
+.chip{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700}
+.alta{background:rgba(63,179,127,.18);color:#7fe0b2}.media{background:rgba(227,179,65,.18);color:#f3cf72}.baixa{background:rgba(226,109,90,.18);color:#f5a091}
+.empty{color:var(--muted);padding:30px;text-align:center}
+.fine{font-size:11.5px;color:var(--muted);line-height:1.45}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;transition:.2s}
+.toast.show{opacity:1}
+</style></head><body>
+<header>
+  <svg width="34" height="34" viewBox="0 0 44 44"><circle cx="22" cy="22" r="14" fill="none" stroke="#fff" stroke-width="7"/><circle cx="22" cy="22" r="4.5" fill="#D88A3B"/></svg>
+  <div><b>LANCE ZERO<span style="color:var(--acc)">.</span> PARCEIRO</b><small>Simulador inteligente · MGG Negócios · TARGA</small></div>
+  <div class="src" id="src">Carregando base…</div>
+</header>
+<main>
+  <aside>
+    <div class="panel ai">
+      <h2>Pergunte ao assistente</h2>
+      <textarea id="q" placeholder="Ex.: imóvel de 7 milhões, parcela até 40 mil, tenho 1,5 milhão de lance e uso embutido"></textarea>
+      <div style="margin-top:8px;display:flex;gap:8px"><button class="btn" id="ask">Simular</button><button class="btn ghost" id="ex">Exemplo</button></div>
+      <div class="ans" id="ans">Escreva do jeito que o cliente fala. O assistente preenche a simulação e indica os melhores grupos.</div>
+    </div>
+    <div class="panel">
+      <h2>Ou ajuste os campos</h2>
+      <label>Bem</label>
+      <div class="seg" id="tipo"><button data-v="I" aria-pressed="true">Imóvel</button><button data-v="A" aria-pressed="false">Auto</button><button data-v="P" aria-pressed="false">Pesados</button></div>
+      <label for="cred">Crédito desejado (R$)</label><input id="cred" class="num" inputmode="numeric" value="1.000.000">
+      <label for="parc">Parcela máxima por mês (R$)</label><input id="parc" class="num" inputmode="numeric" value="12.000">
+      <div class="row2">
+        <div><label for="lance">Lance em dinheiro (R$)</label><input id="lance" class="num" inputmode="numeric" value="200.000"></div>
+        <div><label for="embp">Usar embutido</label><select id="embp"><option value="0">Não</option><option value="0.5">Metade do máximo</option><option value="1" selected>Máximo do grupo</option></select></div>
+      </div>
+      <label for="plano">Plano</label><select id="plano"><option value="todos">Todos</option><option value="cheia">Parcela cheia</option><option value="red">Parcela reduzida até a contemplação</option></select>
+      <label for="marg">Sua margem como parceiro (%) · não aparece para o cliente</label><input id="marg" class="num" inputmode="decimal" value="0">
+      <div style="margin-top:12px"><button class="btn" id="go" style="width:100%">Ver os melhores grupos</button></div>
+    </div>
+    <p class="fine" style="margin-top:12px">A base se atualiza sozinha: grupos, assembleias e cartas contempladas entram por integração com as administradoras. Simulação de referência, sem garantia de contemplação; a proposta final sai do sistema da administradora.</p>
+  </aside>
+  <section>
+    <div class="tabs"><button id="tN" aria-pressed="true">Cotas novas</button><button id="tC" aria-pressed="false">Cartas contempladas</button><button id="tM" aria-pressed="false">Mercado</button></div>
+    <div id="out"><p class="empty">Carregando…</p></div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const brl=n=>(n==null||!isFinite(n))?'—':n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const pct=(n,d=1)=>(n==null||!isFinite(n))?'—':(n*100).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
+const money=s=>{const v=parseFloat(String(s||'').replace(/\./g,'').replace(/[^\d,]/g,'').replace(',','.'));return isNaN(v)?0:v};
+const fmtIn=n=>n?Math.round(n).toLocaleString('pt-BR'):'';
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)};
+const TN={I:'Imóvel',A:'Auto',P:'Pesados'};
+let G=[],ASM=null,CON=null,S={t:'I',tab:'N'},LAST=[];
+
+/* ===== base de dados: hoje lida dos arquivos gerados pela integração; amanhã, direto da API ===== */
+Promise.all(['grupos','assembleias','contempladas'].map(n=>fetch('/data/'+n+'.json',{cache:'no-cache'}).then(r=>r.json())))
+ .then(([g,a,c])=>{G=g;ASM=a;CON=c;$('src').innerHTML=`${G.length} planos de grupos · ${a.grupos.length} grupos com assembleias<br>${c.cartas.length} cartas contempladas · Embracon e mercado secundário`;run()})
+ .catch(()=>{$('out').innerHTML='<p class="empty">Não foi possível carregar a base agora.</p>'});
+
+/* estatísticas reais das assembleias por produto: lance livre que contemplou */
+function asmStats(t){
+  const nome={I:'Imóvel',A:'Automóvel',P:'Pesados'}[t];const v=[];let cont=0,of=0;
+  (ASM?.grupos||[]).filter(g=>g.p===nome).forEach(g=>g.m.forEach(m=>{if(m[3]!=null)v.push(m[3]/100);cont+=m[2]+m[6]+m[8];of+=m[1]+m[5]+m[7]}));
+  v.sort((a,b)=>a-b);const q=p=>v.length?v[Math.floor(v.length*p)]:null;
+  return {p25:q(.25),p50:q(.5),p75:q(.75),taxa:of?cont/of:null,n:v.length};
+}
+
+function simular(){
+  const cred=money($('cred').value),pmax=money($('parc').value),lance=money($('lance').value),embp=+$('embp').value,plano=$('plano').value;
+  const st=asmStats(S.t);
+  let rows=G.filter(g=>g.t===S.t&&g.cr>0&&g.pcs>0&&g.pr>3);
+  if(plano==='cheia')rows=rows.filter(g=>g.red>=1);if(plano==='red')rows=rows.filter(g=>g.red<1);
+  const res=rows.map(g=>{
+    const q=Math.max(1,Math.min(30,Math.round(cred/g.cr)));const total=q*g.cr;
+    const emb=g.emb*embp*total;const lanceTot=lance+emb;const lp=lanceTot/total;
+    const parc=q*g.pcs;
+    const custo=g.adm+g.fr;const aa=custo/(g.pz/12);
+    const ref=g.lm||st.p50||0.5; // média dos lances do grupo; sem histórico, usa a mediana do produto
+    const chance= lp>=ref*1.05?'alta':lp>=ref*0.85?'media':'baixa';
+    const score=(chance==='alta'?3:chance==='media'?2:1)*10 - (parc>pmax&&pmax?8:0) - Math.abs(total-cred)/Math.max(cred,1)*10 - aa*20 - Math.max(0,q-5)*0.4;
+    return {g,q,total,emb,lance,lanceTot,lp,parc,custo,aa,ref,chance,score,liq:total-emb,cabe:!pmax||parc<=pmax};
+  }).filter(x=>Math.abs(x.total-cred)/Math.max(cred,1)<=0.2).sort((a,b)=>b.score-a.score);
+  // evita repetir o mesmo grupo
+  const seen=new Set(),out=[];for(const r of res){if(seen.has(r.g.g))continue;seen.add(r.g.g);out.push(r);if(out.length>=8)break}
+  return {out,st,cred,pmax,lance};
+}
+
+function render(){
+  if(S.tab==='C')return renderCon();if(S.tab==='M')return renderMkt();
+  const {out,st,cred,pmax}=simular();LAST=out;
+  const marg=parseFloat(String($('marg').value).replace(',','.'))||0;
+  if(!out.length){$('out').innerHTML='<p class="empty">Nenhum grupo nessa faixa. Ajuste o crédito ou o tipo de bem.</p>';return}
+  const b=out[0];
+  $('out').innerHTML=`
+   <div class="kpis">
+     <div><b class="num">${out.length}</b><span>grupos que atendem</span></div>
+     <div><b class="num">${pct(st.p50,0)}</b><span>lance livre mediano que contemplou (${TN[S.t]})</span></div>
+     <div><b class="num">${pct(b.lp,0)}</b><span>seu lance no melhor grupo (dinheiro + embutido)</span></div>
+     <div><b class="num">${brl(b.parc)}</b><span>parcela no melhor grupo</span></div>
+   </div>
+   <div class="bar"><button class="btn" id="cp">Copiar proposta para o cliente</button><button class="btn ghost" id="wa">Mandar no WhatsApp</button></div>
+   ${out.map((r,i)=>`<div class="opt ${i===0?'top':''}">
+     <div><h3>Grupo ${r.g.g} · ${r.q>1?r.q+' cotas de '+brl(r.g.cr):'cota de '+brl(r.g.cr)}</h3><div class="sub">${r.g.pl} · ${r.g.fx} · faltam ${r.g.pr} de ${r.g.pz} meses</div></div>
+     <div><span class="chip ${r.chance}">Chance ${r.chance==='media'?'média':r.chance}</span></div>
+     <div class="grid">
+       <div><span>Crédito total</span><b class="num">${brl(r.total)}</b></div>
+       <div><span>Parcela${r.g.red<1?' (reduzida)':''}</span><b class="num" style="color:${r.cabe?'inherit':'var(--bad)'}">${brl(r.parc)}</b></div>
+       <div><span>Lance: dinheiro + embutido</span><b class="num">${brl(r.lance)} + ${brl(r.emb)}</b></div>
+       <div><span>Lance do grupo (média)</span><b class="num">${pct(r.ref,0)} · seu ${pct(r.lp,0)}</b></div>
+       <div><span>Taxa adm + fundo reserva</span><b class="num">${pct(r.custo,0)} · ~${pct(r.aa,1)} a.a.</b></div>
+     </div>
+     <div class="fine" style="grid-column:1/-1">Crédito que sobra para comprar depois do embutido: <b>${brl(r.liq)}</b>${marg?` · Sua margem: <b>${brl(r.total*marg/100)}</b>`:''}</div>
+   </div>`).join('')}
+   <p class="fine">"Chance" compara o seu lance com a média de lances do grupo informada pela administradora e com o lance livre que contemplou nos últimos 6 meses. Não é garantia de contemplação. Taxa ao ano é a taxa total dividida pelo prazo, aproximada.</p>`;
+  $('cp').onclick=()=>{navigator.clipboard.writeText(proposta(out.slice(0,3))).then(()=>toast('Proposta copiada'))};
+  $('wa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(proposta(out.slice(0,3))),'_blank');
+}
+function proposta(list){
+  return `Simulação de consórcio · ${TN[S.t]}\n\n`+list.map((r,i)=>`${i+1}) Grupo ${r.g.g}: crédito ${brl(r.total)} (${r.q} cota${r.q>1?'s':''})\n   Parcela ${brl(r.parc)} · prazo ${r.g.pz} meses\n   Lance sugerido ${pct(r.lp,0)}: ${brl(r.lance)} em dinheiro + ${brl(r.emb)} embutido\n   Chance de contemplação: ${r.chance==='media'?'média':r.chance}`).join('\n\n')+`\n\nValores de referência, sujeitos à análise de crédito. Contemplação por sorteio ou lance, sem data garantida.`;
+}
+function renderCon(){
+  const cred=money($('cred').value),marg=parseFloat(String($('marg').value).replace(',','.'))||0;const nome={I:'Imóvel',A:'Auto',P:'Pesados'}[S.t];
+  const L=(CON?.cartas||[]).filter(c=>c.t===nome&&c.st==='Disponível').map(c=>({...c,d:Math.abs(c.cr-cred)/Math.max(cred,1)})).sort((a,b)=>a.d-b.d).slice(0,12);
+  if(!L.length){$('out').innerHTML='<p class="empty">Sem cartas contempladas desse tipo na base agora.</p>';return}
+  $('out').innerHTML=`<div class="kpis"><div><b class="num">${(CON.cartas||[]).filter(c=>c.t===nome&&c.st==='Disponível').length}</b><span>cartas disponíveis (${nome})</span></div><div><b class="num">${pct(st(L.map(c=>c.en/c.cr)),0)}</b><span>entrada mediana</span></div><div><b class="num">${pct(st(L.map(c=>(c.en+c.sd+c.tt)/c.cr-1)),0)}</b><span>custo total mediano sobre o crédito</span></div><div><b class="num">${[...new Set(L.map(c=>c.adm))].length}</b><span>administradora(s)</span></div></div>`+
+  L.map(c=>`<div class="opt"><div><h3>${brl(c.cr)} · ${c.adm}</h3><div class="sub">${c.vp}</div></div><div><span class="chip alta">Crédito na hora</span></div>
+   <div class="grid"><div><span>Entrada${marg?' com sua margem':''}</span><b class="num">${brl(c.en+c.cr*marg/100)}</b></div><div><span>Parcelas</span><b class="num">${c.n}</b></div><div><span>Saldo devedor</span><b class="num">${brl(c.sd)}</b></div><div><span>Taxa de transferência</span><b class="num">${brl(c.tt)}</b></div><div><span>Custo total / crédito</span><b class="num">${pct((c.en+c.sd+c.tt)/c.cr-1,0)}</b></div></div></div>`).join('')+
+  `<p class="fine">Cartas do mercado secundário (${CON.fonte}). Você coloca sua margem na entrada; no fechamento o comprador paga a operadora e ela repassa a sua parte.</p>`;
+}
+const st=v=>{v=v.filter(isFinite).sort((a,b)=>a-b);return v.length?v[Math.floor(v.length/2)]:null};
+function renderMkt(){
+  const rows=['I','A','P'].map(t=>{const s=asmStats(t);const gs=G.filter(g=>g.t===t);return `<tr><td>${TN[t]}</td><td class="num">${gs.length}</td><td class="num">${pct(st(gs.map(g=>g.adm)),0)}</td><td class="num">${st(gs.map(g=>g.pz))||'—'}</td><td class="num">${pct(s.p25,0)} / ${pct(s.p50,0)} / ${pct(s.p75,0)}</td><td class="num">${pct(s.taxa,1)}</td></tr>`}).join('');
+  $('out').innerHTML=`<div class="panel"><h2>O mercado nas assembleias · ${ASM.fonte}</h2>
+   <table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="text-align:left;color:var(--muted)"><th>Bem</th><th>Planos</th><th>Taxa adm (mediana)</th><th>Prazo (mediana)</th><th>Lance livre que contemplou · 25% / mediana / 75%</th><th>Ofertas que viraram contemplação</th></tr></thead><tbody>${rows}</tbody></table>
+   <p class="fine">Use para explicar ao cliente quanto de lance costuma contemplar em cada tipo de bem. A cada assembleia a base é atualizada.</p></div>`;
+}
+
+/* ===== assistente: entende a frase do cliente e preenche a simulação ===== */
+function parseNum(s){s=s.replace(/\s/g,'').toLowerCase();let m=s.match(/^([\d.,]+)(milh(?:ão|ao|oes|ões)|mil|mi|mm|k)?$/);if(!m)return null;let v=parseFloat(m[1].replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));const u=m[2]||'';if(u==='mil'||u==='k')v*=1e3;else if(u)v*=1e6;return v}
+function lastIdx(str,re){let i=-1,m;const g=new RegExp(re.source,'g');while((m=g.exec(str)))i=m.index;return i}
+function assistente(txt){
+  const t=txt.toLowerCase();const said=[];
+  if(/carro|auto|moto|veículo|veiculo/.test(t)){setTipo('A');said.push('automóvel')}else if(/caminh|pesad|trator|máquina|maquina|agr/.test(t)){setTipo('P');said.push('pesados')}else if(/im[oó]vel|casa|apart|terreno|sala|galp/.test(t)){setTipo('I');said.push('imóvel')}
+  const nums=[...t.matchAll(/(\d[\d.,]*\s*(?:milh(?:ão|ao|ões|oes)|mi\b|mm|mil|k)?)/g)].map(m=>({raw:m[1],i:m.index,v:parseNum(m[1])})).filter(x=>x.v);
+  let cred=null,parc=null,lance=null;
+  nums.forEach(x=>{const end=x.i+x.raw.length;if(/^\s*%/.test(t.slice(end,end+3)))return;
+    const after=t.slice(end,end+18),before=t.slice(Math.max(0,x.i-30),x.i);
+    let k=null;
+    if(/^\s*(para|de|em|no|como)?\s*(o\s+)?(lance|entrada)/.test(after))k='lance';
+    else if(/^\s*(por|ao|\/)\s*m[eê]s|^\s*mensa/.test(after))k='parc';
+    else{const ip=lastIdx(before,/parcela|mensal|por m[eê]s/),il=lastIdx(before,/lance|entrada|tenho|dinheiro|caixa|aporte/),ic=lastIdx(before,/cr[eé]dito|im[oó]vel|carro|casa|apart|caminh|valor|de$/);
+      const mx=Math.max(ip,il,ic);if(mx>=0)k=mx===ip?'parc':mx===il?'lance':'cred'}
+    if(k==='parc'&&parc==null)parc=x.v;else if(k==='lance'&&lance==null)lance=x.v;else if(cred==null)cred=x.v;});
+
+  if(cred){$('cred').value=fmtIn(cred);said.push('crédito de '+brl(cred))}
+  $('parc').value=fmtIn(parc);$('lance').value=fmtIn(lance);
+  if(parc){said.push('parcela até '+brl(parc))}
+  if(lance){said.push('lance em dinheiro de '+brl(lance))}
+  if(parc==null)parc=0; if(lance==null)lance=0;
+  if(/sem embutido|não.*embutido|nao.*embutido/.test(t)){$('embp').value='0';said.push('sem embutido')}else if(/metade.*embutido|embutido.*metade/.test(t)){$('embp').value='0.5';said.push('metade do embutido')}else if(/embutido/.test(t)){$('embp').value='1';said.push('com embutido máximo')}
+  const pc=t.match(/lance (?:de |total de )?(\d{1,2})\s*%/);if(pc&&cred){const maxEmb={I:0.5,A:0.3,P:0.3}[S.t]*(+$('embp').value);lance=Math.max(0,cred*(+pc[1])/100-cred*maxEmb);$('lance').value=fmtIn(lance);said.push('lance total de '+pc[1]+'%')}
+  if(/reduzid|meia parcela/.test(t)){$('plano').value='red';said.push('parcela reduzida')}
+  if(/contemplad|na hora|j[aá] liberad/.test(t)){setTab('C');said.push('cartas contempladas')}else setTab('N');
+  render();
+  const b=LAST[0];
+  $('ans').innerHTML=said.length?`Entendi: ${said.join(', ')}.`+(S.tab==='N'&&b?` Melhor opção: <b>grupo ${b.g.g}</b>, ${b.q} cota${b.q>1?'s':''}, parcela de <b>${brl(b.parc)}</b> e chance <b>${b.chance==='media'?'média':b.chance}</b> com lance de ${pct(b.lp,0)}.`:''):'Não entendi os valores. Tente algo como "imóvel de 2 milhões, parcela até 15 mil, lance de 400 mil".';
+}
+function setTipo(v){S.t=v;document.querySelectorAll('#tipo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
+function setTab(v){S.tab=v;['N','C','M'].forEach(k=>$('t'+k).setAttribute('aria-pressed',k===v))}
+function run(){render()}
+document.querySelectorAll('#tipo button').forEach(b=>b.onclick=()=>{setTipo(b.dataset.v);render()});
+['tN','tC','tM'].forEach(id=>$(id).onclick=()=>{setTab(id[1]);render()});
+['cred','parc','lance'].forEach(id=>$(id).addEventListener('input',e=>{const v=money(e.target.value);e.target.value=fmtIn(v)}));
+$('go').onclick=render;['embp','plano','marg'].forEach(id=>$(id).onchange=render);
+$('ask').onclick=()=>assistente($('q').value);
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();assistente($('q').value)}});
+$('ex').onclick=()=>{$('q').value='Cliente quer um imóvel de 3 milhões, parcela até 30 mil, tem 600 mil para lance e topa usar embutido';assistente($('q').value)};
+</script>
+</body></html>
