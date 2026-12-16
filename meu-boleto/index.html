@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O Meu Boleto · o boleto que você paga para você mesmo</title>
+<meta name="description" content="Transforme um boleto mensal em capital guardado. Simule em 1 minuto, sem cadastro.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="/config.js"></script>
+<style>
+:root{--bg:#0B2235;--bg2:#0F2A40;--card:#ffffff;--paper:#F5F3EE;--ink:#0B2235;--ink2:#3A4A5C;--muted:#6B7A8C;--line:#E3E0D8;--g:#12C27E;--g2:#0E9E66;--gsoft:#E4F7EE;--amber:#E0A133;--r:16px}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:15px;line-height:1.5}
+.num{font-family:'JetBrains Mono',monospace}
+a{color:inherit}
+.top{background:var(--bg);color:#fff}
+.top-in{max-width:1120px;margin:0 auto;padding:16px 22px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none;color:#fff}.logo b{color:var(--g)}
+.top nav{margin-left:auto;font-size:13px;opacity:.85}.top nav a{text-decoration:none;margin-left:16px}
+.hero{background:var(--bg);color:#fff;padding:10px 22px 60px}
+.hero-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
+@media(max-width:900px){.hero-in{grid-template-columns:1fr}}
+.kicker{font-family:'JetBrains Mono',monospace;color:var(--g);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:24px 0 10px}
+h1{font-size:44px;line-height:1.08;margin:0 0 16px;letter-spacing:-.5px}
+@media(max-width:600px){h1{font-size:32px}}
+.hero p.lead{color:#C9D3DE;font-size:17px;max-width:540px}
+.pill{display:inline-block;border:1px solid rgba(18,194,126,.5);color:var(--g);border-radius:999px;padding:6px 12px;font-size:13px;margin-top:8px}
+.quote{margin-top:22px;border-left:3px solid var(--g);padding-left:14px;color:#E8EEF3;font-size:15px}
+/* simulador */
+.sim{background:#fff;color:var(--ink);border-radius:20px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.25);margin-top:24px}
+.step{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted);letter-spacing:1px}
+.q{font-size:21px;font-weight:700;margin:6px 0 4px;line-height:1.25}
+.qs{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;text-align:left;font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}
+.opt small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.opt:hover,.opt[aria-pressed=true]{border-color:var(--g);background:var(--gsoft)}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.row .opt{text-align:center;padding:12px 6px}
+input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:var(--g);color:#05281A;border:0;border-radius:12px;padding:14px 18px;font:inherit;font-weight:700;cursor:pointer;width:100%;margin-top:12px;text-decoration:none}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink2)}
+.back{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;padding:0;margin-bottom:6px}
+/* boleto */
+.boleto{border:2px solid var(--ink);border-radius:14px;padding:14px;margin:6px 0 12px;background:var(--paper)}
+.boleto-h{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:10px;gap:8px;flex-wrap:wrap}
+.boleto-h b{font-size:15px}.tag{background:var(--ink);color:#fff;font-family:'JetBrains Mono',monospace;font-size:10.5px;padding:3px 7px;border-radius:5px;margin-left:6px}
+.cod{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink2)}
+.bol-g{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+.benef{background:var(--gsoft);border:1px solid var(--g);border-radius:10px;padding:10px 12px}
+.benef span,.valor span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.5px;color:var(--g2);text-transform:uppercase}
+.benef b{font-size:15px}
+.valor{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}.valor span{color:var(--muted)}
+.valor b{font-size:24px}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.kp div{background:var(--paper);border-radius:12px;padding:10px 12px}.kp span{display:block;font-size:12px;color:var(--muted)}.kp b{font-size:18px}
+.cmp{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+.cmp td{padding:8px 6px;border-bottom:1px solid var(--line)}.cmp td:last-child{text-align:right;font-family:'JetBrains Mono',monospace;font-weight:600}
+.cmp tr.me td{background:var(--gsoft);font-weight:700}
+.honest{background:#FFF6E3;border:1px solid #F0D49B;border-radius:12px;padding:10px 12px;font-size:13.5px;color:#5A4413;margin:8px 0}
+.fine{font-size:12px;color:var(--muted);line-height:1.45}
+.adv{display:grid;gap:8px;margin:8px 0}
+.adv div{display:flex;gap:10px;font-size:14px}.adv i{flex:none;width:22px;height:22px;border-radius:6px;background:var(--gsoft);color:var(--g2);font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:12px}
+label.ck{display:flex;gap:8px;font-size:12.5px;color:var(--ink2);margin-top:10px;align-items:flex-start}label.ck input{width:auto;margin-top:3px}
+/* seções */
+section.s{max-width:1120px;margin:0 auto;padding:56px 22px}
+section.s h2{font-size:30px;margin:0 0 8px;letter-spacing:-.3px}
+section.s .sub{color:var(--ink2);max-width:720px;margin:0 0 24px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card .n{display:inline-flex;width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--g);font-weight:800;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace}
+.card h3{font-size:16px;margin:12px 0 6px}.card p{margin:0;color:var(--ink2);font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.two{grid-template-columns:1fr}}
+.dark{background:var(--bg);color:#E6EDF3;border-radius:var(--r);padding:22px}.dark h3{color:#fff;margin:0 0 8px;font-size:19px}
+.light{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}.light h3{margin:0 0 8px;font-size:19px}
+table.alt{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:14px}
+table.alt th{background:var(--bg);color:#fff;text-align:left;padding:12px 14px;font-weight:600}table.alt th:last-child{color:var(--g)}
+table.alt td{padding:12px 14px;border-top:1px solid var(--line);color:var(--ink2)}table.alt td:first-child{font-weight:700;color:var(--ink)}table.alt td:last-child{background:var(--gsoft);color:var(--g2);font-weight:700}
+@media(max-width:700px){table.alt{font-size:12.5px}table.alt th,table.alt td{padding:9px 8px}}
+footer{background:var(--bg);color:#9FB0C2;font-size:12.5px}
+footer .in{max-width:1120px;margin:0 auto;padding:28px 22px;line-height:1.6}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1}
+</style></head><body>
+
+<div class="top"><div class="top-in">
+  <a class="logo" href="/meu-boleto/"><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><g fill="#fff"><rect x="0" y="16" width="3" height="10" rx="1"/><rect x="5" y="13" width="3" height="13" rx="1"/><rect x="10" y="10" width="3" height="16" rx="1"/><rect x="15" y="7" width="3" height="19" rx="1"/><rect x="20" y="4" width="3" height="22" rx="1"/></g><rect x="25" y="0" width="4" height="26" rx="1" fill="#12C27E"/></svg><span>O Meu <b>Boleto</b></span></a>
+  <nav><a href="#como">Como funciona</a><a href="#conta">A conta honesta</a><a href="/">Lance Zero</a></nav>
+</div></div>
+
+<div class="hero"><div class="hero-in">
+  <div>
+    <div class="kicker">Investimento programado</div>
+    <h1>O boleto que você paga para você mesmo construir patrimônio.</h1>
+    <p class="lead">Você já paga boleto para banco e loja todo mês. Aqui, o boleto é do seu próprio futuro: uma parcela fixa que vira capital corrigido no fim do plano.</p>
+    <span class="pill">Parcelas de R$ 600 a R$ 1.000 · 100% online · sem juros</span>
+    <div class="quote">"Você paga boletos para bancos e lojas todo mês. Falta emitir o boleto do seu próprio futuro."</div>
+  </div>
+  <div class="sim" id="sim"></div>
+</div></div>
+
+<section class="s" id="porque">
+  <h2>Por que é tão difícil guardar dinheiro?</h2>
+  <p class="sub">Não é falta de vontade. É falta de um compromisso que não depende de decidir todo mês.</p>
+  <div class="two">
+    <div class="light"><h3>O jeito comum falha</h3><p>Guardar exige uma decisão por mês: abrir o app, fazer o Pix, resistir à vontade de resgatar no primeiro imprevisto. O dinheiro que fica à mão some na rotina, e o "mês que vem eu guardo o dobro" quase nunca acontece.</p></div>
+    <div class="dark"><h3>O boleto a gente paga</h3><p>Conta de luz, internet, aluguel: boleto entra como obrigação. Quando o seu aporte vira um boleto com o seu nome como beneficiário, a disciplina fica automática, e o dinheiro sai da sua mão antes de você gastar.</p></div>
+  </div>
+</section>
+
+<section class="s" id="como" style="padding-top:0">
+  <h2>Como funciona</h2>
+  <p class="sub">Por trás do boleto está uma cota de consórcio de uma administradora autorizada pelo Banco Central. O bem é só o lastro do contrato: o objetivo é o seu capital.</p>
+  <div class="cards">
+    <div class="card"><span class="n">01</span><h3>Você define o boleto</h3><p>Quanto cabe por mês sem apertar (de R$ 600 a R$ 1.000) e em quanto tempo quer juntar.</p></div>
+    <div class="card"><span class="n">02</span><h3>A IA escolhe o grupo</h3><p>Analisamos os grupos ativos e indicamos o de menor custo para a sua parcela e o seu prazo.</p></div>
+    <div class="card"><span class="n">03</span><h3>O saldo é corrigido</h3><p>A carta é atualizada todo ano pelo índice do grupo, sem juros de banco.</p></div>
+    <div class="card"><span class="n">04</span><h3>Você escolhe no fim</h3><p>Com o plano quitado, recebe o valor corrigido na conta. Se for contemplado antes, pode usar a carta para comprar à vista.</p></div>
+  </div>
+</section>
+
+<section class="s" id="caso" style="padding-top:0">
+  <h2>Um caso real</h2>
+  <p class="sub">Carta de automóvel de R$ 30.000, plano de 50 meses, levada até o fim sem contemplação.</p>
+  <div class="cards" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card"><span class="n">R$</span><h3 class="num">R$ 30.000</h3><p>Valor da carta na adesão</p></div>
+    <div class="card"><span class="n">+%</span><h3 class="num">R$ 44.493,18</h3><p>Crédito corrigido no fim (+48,3%), mais R$ 543,31 de fundo de reserva devolvido</p></div>
+    <div class="card"><span class="n">=</span><h3 class="num">R$ 45.036,49</h3><p>Resgate líquido recebido em dinheiro</p></div>
+  </div>
+  <p class="fine" style="margin-top:12px">As parcelas também são reajustadas pelo mesmo índice, então o total pago acompanha a correção. Cada grupo tem índice e taxas próprios; resultados passados não garantem resultados futuros.</p>
+</section>
+
+<section class="s" id="conta" style="padding-top:0">
+  <h2>Onde o Meu Boleto se encaixa</h2>
+  <p class="sub">Para quem tem disciplina, aplicar sozinho no CDI rende mais. O Meu Boleto é para quem quer guardar e não consegue: o cofre que você não abre por impulso.</p>
+  <table class="alt">
+    <tr><th>Critério</th><th>Conta corrente ou poupança</th><th>Financiamento</th><th>O Meu Boleto</th></tr>
+    <tr><td>Disciplina</td><td>Baixa, o dinheiro fica à mão</td><td>Forçada, mas com juros</td><td>Alta: boleto fixo todo mês</td></tr>
+    <tr><td>Custo</td><td>Rende pouco</td><td>Juros compostos altos</td><td>Sem juros; taxa de administração diluída</td></tr>
+    <tr><td>Para começar</td><td>Sem meta</td><td>Entrada e análise rígida</td><td>A partir de R$ 600 por mês</td></tr>
+    <tr><td>No fim</td><td>Gasto antes do objetivo</td><td>Preso a um bem</td><td>Dinheiro corrigido ou carta de crédito</td></tr>
+  </table>
+</section>
+
+<footer><div class="in">
+  <b>O Meu Boleto</b> · uma linha do Lance Zero, em parceria com a MGG Negócios. Cotas de consórcio de administradoras autorizadas pelo Banco Central do Brasil (Lei 11.795/2008), como a Embracon. Consórcio não é aplicação financeira e não tem rentabilidade garantida: o valor do crédito é corrigido pelo índice do grupo e o custo é a taxa de administração e o fundo de reserva. O resgate em dinheiro de cota não contemplada ocorre no encerramento do grupo; contemplada, a carta pode ser usada para comprar um bem ou, quitada a cota, recebida em dinheiro conforme as regras do contrato. Valores desta página são estimativas.
+</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const brl=n=>(!isFinite(n))?'—':n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)};
+const CFG=window.CHAVE_CONFIG||{};
+/* premissas: grupos de automóvel Embracon (taxa de adm ~16% + fundo de reserva ~3%), correção estimada do crédito, CDI */
+const P={adm:0.19,corr:0.05,cdi:0.1365,ir:0.15};
+const S={step:0,dor:'',meta:'',parc:800,meses:60,nome:'',fone:'',ok:false};
+const DOR=[['sobra','Sempre sobra pouco no fim do mês','O dinheiro some antes de eu guardar'],['uso','Eu guardo, mas acabo usando','Qualquer imprevisto vira resgate'],['meta','Não tenho uma meta clara','Guardo sem saber para quê']];
+const META=[['reserva','Uma reserva de verdade'],['imovel','A entrada de um imóvel'],['carro','Trocar de carro sem financiar'],['filhos','O futuro dos filhos'],['aposent','Complementar a aposentadoria']];
+function calc(){
+  const N=S.meses,p0=S.parc,C=p0*N/(1+P.adm);
+  let pago=0,cdi=0;const rc=Math.pow(1+P.cdi*(1-P.ir),1/12)-1;
+  for(let t=0;t<N;t++){const k=Math.pow(1+P.corr,Math.floor(t/12));const p=p0*k;pago+=p;cdi=cdi*(1+rc)+p}
+  const fim=C*Math.pow(1+P.corr,Math.floor((N-1)/12));
+  return {C,pago,fim,cdi,anos:N/12};
+}
+function render(){
+  const el=$('sim');const back=S.step>0?`<button class="back" onclick="S.step--;render()">← voltar</button>`:'';
+  if(S.step===0){
+    el.innerHTML=`<div class="step">1 DE 4</div><div class="q">O que mais atrapalha você a guardar dinheiro hoje?</div><p class="qs">Sem resposta certa. É para entender o seu jeito.</p><div class="opts">${DOR.map(d=>`<button class="opt" onclick="S.dor='${d[0]}';S.step=1;render()">${d[1]}<small>${d[2]}</small></button>`).join('')}</div>`;
+  }else if(S.step===1){
+    el.innerHTML=`${back}<div class="step">2 DE 4</div><div class="q">Se esse dinheiro estivesse guardado, para que você usaria?</div><p class="qs">A meta é sua. O boleto só ajuda você a chegar lá.</p><div class="opts">${META.map(m=>`<button class="opt" onclick="S.meta='${m[0]}';S.step=2;render()">${m[1]}</button>`).join('')}</div>`;
+  }else if(S.step===2){
+    el.innerHTML=`${back}<div class="step">3 DE 4</div><div class="q">Quanto cabe por mês sem apertar o orçamento?</div><p class="qs">Pense num valor que você pagaria mesmo num mês difícil.</p><div class="row">${[600,800,900,1000].map(v=>`<button class="opt num" aria-pressed="${S.parc===v}" onclick="S.parc=${v};S.step=3;render()">${brl(v)}</button>`).join('')}</div><p class="qs" style="margin-top:10px">Outro valor: <input id="pv" class="num" inputmode="numeric" placeholder="ex.: 1.500" style="margin-top:6px"></p><button class="btn ghost" onclick="const v=parseInt(($('pv').value||'').replace(/\\D/g,''));if(v>=300){S.parc=v;S.step=3;render()}else toast('Digite um valor a partir de R$ 300')">Usar outro valor</button>`;
+  }else if(S.step===3){
+    el.innerHTML=`${back}<div class="step">4 DE 4</div><div class="q">Em quanto tempo você quer juntar?</div><p class="qs">Prazos mais longos formam um capital maior.</p><div class="opts">${[[50,'Cerca de 4 anos','50 meses'],[60,'5 anos','60 meses'],[80,'Quase 7 anos','80 meses'],[100,'Cerca de 8 anos','100 meses']].map(o=>`<button class="opt" onclick="S.meses=${o[0]};S.step=4;render()">${o[1]}<small>${o[2]}</small></button>`).join('')}</div>`;
+  }else if(S.step===4){
+    const r=calc();const metaTxt=(META.find(m=>m[0]===S.meta)||['',''])[1].toLowerCase();
+    el.innerHTML=`${back}<div class="q" style="font-size:19px">Do jeito que você montou, este é o seu boleto${metaTxt?` para ${metaTxt}`:''}.</div>
+    <div class="boleto"><div class="boleto-h"><div><b>O MEU BOLETO</b><span class="tag">BOLETO INVERTIDO</span></div><span class="cod">beneficiário: você</span></div>
+      <div class="bol-g"><div class="benef"><span>Beneficiário</span><b>Você mesmo, com capital corrigido no fim do plano</b></div><div class="valor"><span>Todo mês, por ${S.meses} meses</span><b class="num">${brl(S.parc)}</b></div></div></div>
+    <div class="kp"><div><span>Você recebe no fim (estimativa)</span><b class="num">${brl(r.fim)}</b></div><div><span>Você terá pago, com os reajustes</span><b class="num">${brl(r.pago)}</b></div></div>
+    <div class="honest"><b>A conta honesta.</b> O valor do fim acompanha a correção do grupo, e o custo é a taxa de administração. Por isso você recebe perto do que pagou: a força do Meu Boleto é fazer você guardar, não render mais que o banco.</div>
+    <table class="cmp"><tr><td>Se você mesmo aplicasse no CDI todo mês, sem falhar</td><td>${brl(r.cdi)}</td></tr><tr><td>Se, como a maioria, o dinheiro ficasse na conta</td><td>pouco ou nada</td></tr><tr class="me"><td>Com o Meu Boleto</td><td>${brl(r.fim)}</td></tr></table>
+    <div class="adv"><div><i>✓</i>Se for contemplado antes, pode usar a carta de ${brl(r.C)} (corrigida) para comprar um bem à vista, sem juros.</div><div><i>✓</i>Grupos de administradoras autorizadas pelo Banco Central, com dinheiro separado do da administradora.</div></div>
+    <button class="btn" onclick="S.step=5;render()">Salvar meu plano e receber no WhatsApp</button>
+    <p class="fine">Estimativa com correção de ${(P.corr*100).toFixed(0)}% ao ano, taxa de administração e fundo de reserva de ${(P.adm*100).toFixed(0)}%, CDI de ${(P.cdi*100).toFixed(2).replace('.',',')}% ao ano com IR de 15%. Não é garantia de rentabilidade nem de contemplação. O resgate em dinheiro de cota não contemplada acontece no encerramento do grupo.</p>`;
+  }else if(S.step===5){
+    el.innerHTML=`${back}<div class="q">Seu plano: ${brl(S.parc)} por mês, ${S.meses} meses.</div><p class="qs">Mandamos o plano no seu WhatsApp e um especialista tira as suas dúvidas, sem pressão.</p>
+    <input id="nm" placeholder="Seu nome" value="${S.nome}"><input id="fn" class="num" inputmode="tel" placeholder="WhatsApp com DDD" style="margin-top:8px" value="${S.fone}">
+    <label class="ck"><input type="checkbox" id="ok"> Autorizo o contato pelo WhatsApp sobre o meu plano. Posso pedir para parar quando quiser.</label>
+    <button class="btn" id="send">Receber meu plano</button>`;
+    $('send').onclick=()=>{S.nome=$('nm').value.trim();S.fone=$('fn').value.replace(/\D/g,'');if(S.nome.length<2||S.fone.length<10){toast('Preencha nome e WhatsApp');return}if(!$('ok').checked){toast('Marque a autorização de contato');return}sendLead();S.step=6;render()};
+  }else{
+    el.innerHTML=`<div class="q">Plano salvo, ${S.nome.split(' ')[0]}.</div><p class="qs">Em instantes você recebe o seu plano no WhatsApp. Se preferir, chame agora:</p><a class="btn" id="wa" target="_blank" rel="noopener">Falar no WhatsApp</a><button class="btn ghost" onclick="share()">Mandar o Meu Boleto para um amigo</button>`;
+    const n=(CFG.whatsapp||'').replace(/\D/g,'');$('wa').href=n?`https://wa.me/${n}?text=${encodeURIComponent(`Oi! Montei o meu plano no Meu Boleto: ${brl(S.parc)} por mês, ${S.meses} meses. Quero entender os próximos passos.`)}`:'#';
+  }
+}
+function sendLead(){
+  const r=calc();const q=new URLSearchParams(location.search),utm={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(k=>{if(q.get(k))utm[k]=q.get(k)});
+  const lead={criadoEm:new Date().toISOString(),nome:S.nome,whatsapp:S.fone,objetivo:'meu-boleto',linha:'meu-boleto',dor:S.dor,meta:S.meta,parcela_inicial:S.parc,prazo_meses:S.meses,credito_sugerido:Math.round(r.C),resgate_estimado:Math.round(r.fim),autorizou_contato:true,...utm,pagina:location.href};
+  try{if(window.fbq)fbq('track','Lead')}catch(e){}
+  if(CFG.sheetUrl)fetch(CFG.sheetUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(lead)}).catch(()=>{});
+}
+function share(){const url=location.origin+'/meu-boleto/';const t='Achei um jeito de guardar dinheiro todo mês sem depender de força de vontade: um boleto para você mesmo. Simula em 1 minuto:';if(navigator.share){navigator.share({title:'O Meu Boleto',text:t,url}).catch(()=>{});return}window.open('https://wa.me/?text='+encodeURIComponent(t+' '+url),'_blank')}
+render();
+</script>
+</body></html>
